@@ -31,11 +31,12 @@
     </nav>
 
     <main class="container">
-      <!-- Kartu Input Tambah Barang -->
+      <!-- Kartu Input Tambah Barang Manual -->
       <section class="card form-card" aria-label="Tambah Barang Belanja">
         <h1 class="page-title">Daftar Belanja Saya</h1>
         <p class="page-subtitle">
-          Catat kebutuhan belanjaanmu — data otomatis tersimpan di browser.
+          Tulis barang sendiri atau pilih cepat dari katalog di bawah — data
+          otomatis tersimpan di browser.
         </p>
 
         <form id="shopping-form" class="shopping-form" novalidate>
@@ -44,7 +45,7 @@
             type="text"
             id="item-input"
             class="item-input"
-            placeholder="Cari atau tulis barang (misal: Beras 5kg, Susu)..."
+            placeholder="Tulis nama barang belanjaanmu..."
             autocomplete="off"
           />
           <button type="submit" class="add-button">+ Tambah</button>
@@ -52,11 +53,78 @@
         <p id="error-message" class="error-message" role="alert"></p>
       </section>
 
+      <!-- Bagian Grid Produk Pilihan (CSS Grid + Klik Langsung Masuk Daftar) -->
+      <section class="card catalog-card" aria-label="Produk Pilihan">
+        <div class="section-top">
+          <h2 class="section-title">Produk Pilihan</h2>
+          <p class="section-note">Klik tombol untuk langsung masuk ke daftar</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-box">
+            <div class="product-thumb">
+              <img src="images/wide-jeans.png" alt="Dark Wash Wide Jeans" />
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Dark Wash Wide Jeans</h3>
+              <p class="product-price">Rp 259.000</p>
+              <button
+                type="button"
+                class="quick-add-button"
+                data-item="Dark Wash Wide Jeans (Rp 259.000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </article>
+
+          <article class="product-box">
+            <div class="product-thumb">
+              <img
+                src="images/espresso-trousers.png"
+                alt="Espresso Pleated Trousers"
+              />
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Espresso Pleated Trousers</h3>
+              <p class="product-price">Rp 229.000</p>
+              <button
+                type="button"
+                class="quick-add-button"
+                data-item="Espresso Pleated Trousers (Rp 229.000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </article>
+
+          <article class="product-box">
+            <div class="product-thumb">
+              <img
+                src="images/cream-trousers.png"
+                alt="Cream Wide-Leg Trousers"
+              />
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">Cream Wide-Leg Trousers</h3>
+              <p class="product-price">Rp 219.000</p>
+              <button
+                type="button"
+                class="quick-add-button"
+                data-item="Cream Wide-Leg Trousers (Rp 219.000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- Kartu Daftar Belanja -->
       <section class="card list-card" aria-label="Daftar Item Belanja">
         <div class="list-header">
           <div>
-            <h2 class="list-title">Keranjang Catatan</h2>
+            <h2 class="section-title">Keranjang Catatan</h2>
             <p id="item-counter" class="item-counter">0 barang</p>
           </div>
           <button
@@ -72,7 +140,8 @@
         <ul id="shopping-list" class="shopping-list"></ul>
 
         <p id="empty-state" class="empty-state">
-          Daftar belanja masih kosong. Tambahkan barang pertama kamu di atas!
+          Daftar belanja masih kosong. Tambahkan barang dari kolom input atau
+          pilih dari produk di atas!
         </p>
       </section>
     </main>

@@ -11,6 +11,7 @@ const clearAllButton = document.querySelector("#clear-all-button");
 const emptyState = document.querySelector("#empty-state");
 const errorMessage = document.querySelector("#error-message");
 const themeToggleButton = document.querySelector("#theme-toggle");
+const quickAddButtons = document.querySelectorAll(".quick-add-button");
 
 // State daftar belanja
 let shoppingItems = loadItems();
@@ -165,6 +166,16 @@ itemInput.addEventListener("input", () => {
 
 clearAllButton.addEventListener("click", clearAllItems);
 themeToggleButton.addEventListener("click", toggleTheme);
+
+// Tambah cepat dari grid Produk Pilihan
+quickAddButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const productName = button.dataset.item;
+    if (productName) {
+      addItem(productName);
+    }
+  });
+});
 
 // Jalankan inisialisasi saat halaman dimuat
 initTheme();
