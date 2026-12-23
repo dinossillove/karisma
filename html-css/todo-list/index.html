@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List — Setup &amp; Inisialisasi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="body">
+    <main class="todo-wrapper">
+      <header class="header">
+        <h1 class="title">To-Do List</h1>
+        <p class="subtitle">Struktur awal proyek To-Do List</p>
+      </header>
+
+      <section class="form-section">
+        <form id="todo-form" class="todo-form">
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="Tulis tugas baru..."
+          />
+          <button type="submit" class="submit-button">Tambah</button>
+        </form>
+      </section>
+
+      <section class="list-section">
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
