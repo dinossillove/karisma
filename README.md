@@ -6,5 +6,6 @@ Kumpulan tugas dan latihan kelas **Web Development Class** di Karisma Academy, d
 - [`html-css/`](./html-css) — Materi & project HTML dan CSS
   - [`web-statis-1-todo/`](./html-css/web-statis-1-todo) — Membangun Desain Web Statis 1 (To-Do List)
   - [`web-statis-2-katalog/`](./html-css/web-statis-2-katalog) — Membangun Desain Web Statis 2 (Katalog Produk Celana)
+  - [`web-statis-3-berita/`](./html-css/web-statis-3-berita) — Membangun Desain Web Statis 3 (Halaman Web Berita)
 - [`javascript/`](./javascript) — Materi & project JavaScript / TypeScript
 - [`php-mysql/`](./php-mysql) — Materi & project PHP dan MySQL
