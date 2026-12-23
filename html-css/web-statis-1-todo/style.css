@@ -1,0 +1,233 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.body {
+  font-family: "Quicksand", sans-serif;
+  background-color: #fdf2f8;
+  color: #333;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Label tersembunyi khusus aksesibilitas */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* --- Container Utama --- */
+.todo-wrapper {
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  border: 1.5px solid #fbcfe8;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.08);
+}
+
+/* --- Header --- */
+.header {
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2d1b26;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* --- Form Tambah Tugas --- */
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.task-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  border: 1.5px solid #f472b6;
+  border-radius: 10px;
+  outline: none;
+}
+
+.task-input:focus {
+  border-color: #db2777;
+}
+
+.submit-button {
+  border: none;
+  background-color: #ec4899;
+  color: #ffffff;
+  font-family: "Quicksand", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  background-color: #db2777;
+}
+
+/* --- Daftar Tugas --- */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-item {
+  position: relative;
+  margin-bottom: 10px;
+  max-height: 100px;
+  overflow: hidden;
+}
+
+.task-item:last-child {
+  margin-bottom: 0;
+}
+
+.task-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.task-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: #fff9fc;
+  border: 1.5px solid #fce7f3;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.task-label:hover {
+  border-color: #f472b6;
+}
+
+.custom-check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ec4899;
+  border-radius: 6px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* Status Selesai (CSS murni dengan :checked) */
+.task-checkbox:checked + .task-label {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+}
+
+.task-checkbox:checked + .task-label .custom-check {
+  background-color: #22c55e;
+  border-color: #22c55e;
+}
+
+.task-checkbox:checked + .task-label .custom-check::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.task-checkbox:checked + .task-label .task-text {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Hilangkan tugas secara halus setelah diceklis */
+.task-item:has(.task-checkbox:checked) {
+  animation: hilangTugas 0.6s ease forwards;
+}
+
+@keyframes hilangTugas {
+  0% {
+    opacity: 1;
+    max-height: 100px;
+    margin-bottom: 10px;
+  }
+  45% {
+    opacity: 1;
+    max-height: 100px;
+    margin-bottom: 10px;
+  }
+  100% {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+    pointer-events: none;
+  }
+}
+
+/* --- Footer --- */
+.footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #fce7f3;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+}
+
+/* --- Media Queries --- */
+@media screen and (min-width: 768px) {
+  .body {
+    padding-top: 60px;
+  }
+
+  .todo-wrapper {
+    padding: 28px;
+  }
+
+  .todo-form {
+    flex-direction: row;
+  }
+
+  .task-input {
+    flex: 1;
+  }
+
+  .submit-button {
+    width: auto;
+  }
+}

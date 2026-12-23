@@ -1,0 +1,9 @@
+# Karisma Academy — Web Development Class
+
+Kumpulan tugas dan latihan kelas **Web Development Class** di Karisma Academy, disusun berdasarkan modul:
+
+## Struktur Folder
+- [`html-css/`](./html-css) — Materi & project HTML dan CSS
+  - [`web-statis-1-todo/`](./html-css/web-statis-1-todo) — Membangun Desain Web Statis 1 (To-Do List)
+- [`javascript/`](./javascript) — Materi & project JavaScript / TypeScript
+- [`php-mysql/`](./php-mysql) — Materi & project PHP dan MySQL

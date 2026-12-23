@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="body">
+    <main class="todo-wrapper">
+      <!-- Bagian Header -->
+      <header class="header">
+        <h1 class="title">To-Do List</h1>
+        <p class="subtitle">Daftar tugas hari ini</p>
+      </header>
+
+      <!-- Bagian Form Tambah Tugas -->
+      <section class="form-section" aria-label="Tambah Tugas Baru">
+        <form class="todo-form" action="#" method="post">
+          <label for="task-input" class="sr-only">Tugas baru</label>
+          <input
+            type="text"
+            id="task-input"
+            name="task"
+            class="task-input"
+            placeholder="Tulis tugas baru..."
+            required
+          />
+          <button type="submit" class="submit-button">Tambah</button>
+        </form>
+      </section>
+
+      <!-- Bagian Daftar Tugas -->
+      <section class="list-section" aria-label="Daftar Tugas">
+        <ul class="task-list">
+          <li class="task-item">
+            <input type="checkbox" id="task-1" class="task-checkbox" />
+            <label for="task-1" class="task-label">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-text">Kerjakan Desain Web Statis 1</span>
+            </label>
+          </li>
+
+          <li class="task-item">
+            <input type="checkbox" id="task-2" class="task-checkbox" />
+            <label for="task-2" class="task-label">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-text">Review materi Flexbox dan Responsive</span>
+            </label>
+          </li>
+
+          <li class="task-item">
+            <input type="checkbox" id="task-3" class="task-checkbox" />
+            <label for="task-3" class="task-label">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-text">Rapikan catatan Basis Data</span>
+            </label>
+          </li>
+
+          <li class="task-item">
+            <input type="checkbox" id="task-4" class="task-checkbox" />
+            <label for="task-4" class="task-label">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-text">Selesaikan halaman berita HTML &amp; CSS</span>
+            </label>
+          </li>
+
+          <li class="task-item">
+            <input type="checkbox" id="task-5" class="task-checkbox" />
+            <label for="task-5" class="task-label">
+              <span class="custom-check" aria-hidden="true"></span>
+              <span class="task-text">Kerjakan kuis PHP &amp; MySQL</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Bagian Footer -->
+      <footer class="footer">
+        <p>Klik kotak centang untuk menyelesaikan &amp; menghapus tugas</p>
+      </footer>
+    </main>
+  </body>
+</html>
