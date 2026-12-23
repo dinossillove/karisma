@@ -67,7 +67,7 @@ $akhir_tahun = date('Y') . '-12-31';
           </div>
         <?php endif; ?>
 
-        <form action="proses_booking.php" method="post">
+        <form action="proses_booking.php" method="post" novalidate>
           <div class="form-group">
             <label for="lapangan_id">Pilih Lapangan</label>
             <select id="lapangan_id" name="lapangan_id" required>
