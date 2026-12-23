@@ -11,3 +11,5 @@ Kumpulan tugas dan latihan kelas **Web Development Class** di Karisma Academy, d
 - [`javascript/`](./javascript) — Materi & project JavaScript / TypeScript
   - [`shoplist-pro/`](./javascript/shoplist-pro) — ShopList Pro: Daftar Belanja Pintar, Data Lokal!
 - [`php-mysql/`](./php-mysql) — Materi & project PHP dan MySQL
+  - [`quest-1-mysql-schema/`](./php-mysql/quest-1-mysql-schema) — Quest 1 MySQL: Perancangan & Pembuatan Database
+  - [`quest-2-mysql-data/`](./php-mysql/quest-2-mysql-data) — Quest 2 MySQL: Manipulasi & Pengambilan Data Lanjutan
