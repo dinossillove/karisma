@@ -42,22 +42,22 @@ if ($cari !== '') {
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Band Pink: Navbar & Banner -->
-  <div class="band-pink">
-    <nav class="site-nav">
-      <div class="wrap nav-inner">
-        <a href="index.php" class="brand-link">
-          <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
-        </a>
-        <div class="pill-nav">
-          <a href="index.php">Lapangan</a>
-          <a href="jadwal.php">Jadwal</a>
-          <a href="booking.php">Booking</a>
-          <a href="admin.php" class="active">Admin</a>
-        </div>
+  <nav class="site-nav">
+    <div class="wrap nav-inner">
+      <a href="index.php" class="brand-link">
+        <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
+      </a>
+      <div class="nav-links">
+        <a href="index.php">Lapangan</a>
+        <a href="jadwal.php">Jadwal</a>
+        <a href="booking.php">Booking</a>
+        <a href="admin.php" class="active">Admin</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
+  <!-- Band Pink: Banner -->
+  <div class="band-pink">
     <header class="page-banner">
       <div class="wrap">
         <h1 class="banner-title">Manajemen Booking</h1>
@@ -132,7 +132,6 @@ if ($cari !== '') {
                   <td>Rp <?php echo number_format($row['total_harga'], 0, ',', '.'); ?></td>
                   <td>
                     <span class="status-label <?php echo $class_status; ?>">
-                      <span class="status-dot"></span>
                       <?php echo htmlspecialchars($status); ?>
                     </span>
                   </td>

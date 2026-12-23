@@ -22,22 +22,23 @@ $foto_lapangan = [
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Band 1: Pink — Navbar + Hero Penyambutan -->
-  <div class="band-pink">
-    <nav class="site-nav">
-      <div class="wrap nav-inner">
-        <a href="index.php" class="brand-link">
-          <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
-        </a>
-        <div class="pill-nav">
-          <a href="index.php" class="active">Lapangan</a>
-          <a href="jadwal.php">Jadwal</a>
-          <a href="booking.php">Booking</a>
-          <a href="admin.php">Admin</a>
-        </div>
+  <!-- Navbar Kotak Panjang Penuh -->
+  <nav class="site-nav">
+    <div class="wrap nav-inner">
+      <a href="index.php" class="brand-link">
+        <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
+      </a>
+      <div class="nav-links">
+        <a href="index.php" class="active">Lapangan</a>
+        <a href="jadwal.php">Jadwal</a>
+        <a href="booking.php">Booking</a>
+        <a href="admin.php">Admin</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
+  <!-- Band 1: Pink Full Selayar — Hero Penyambutan -->
+  <div class="band-pink">
     <header class="hero-section">
       <div class="wrap">
         <p class="hero-eyebrow">Malang Sports &amp; Wellness Club</p>

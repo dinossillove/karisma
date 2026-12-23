@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
 session_start();
 include 'koneksi.php';
 
@@ -16,15 +17,53 @@ $tgl_booking  = trim($_POST['tgl_booking'] ?? '');
 $jam_mulai    = trim($_POST['jam_mulai'] ?? '');
 $durasi       = isset($_POST['durasi']) ? (int) $_POST['durasi'] : 0;
 
-// validasi input
+// validasi input wajib
 if ($lapangan_id <= 0 || $nama_lengkap === '' || $no_hp === '' || $email === '' || $tgl_booking === '' || $jam_mulai === '' || $durasi <= 0) {
     $_SESSION['error'] = "Semua kolom wajib diisi dengan benar.";
     header("Location: booking.php");
     exit;
 }
 
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    $_SESSION['error'] = "Format email tidak valid.";
+// validasi no hp harus angka 10-13 digit
+if (!preg_match('/^[0-9]{10,13}$/', $no_hp)) {
+    $_SESSION['error'] = "No. HP harus berupa angka (10 sampai 13 digit).";
+    header("Location: booking.php");
+    exit;
+}
+
+// validasi email wajib @gmail.com
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/@gmail\.com$/i', $email)) {
+    $_SESSION['error'] = "Email harus valid dan menggunakan @gmail.com.";
+    header("Location: booking.php");
+    exit;
+}
+
+// validasi tanggal: minimal hari ini dan hanya di tahun berjalan
+$hari_ini       = date('Y-m-d');
+$tahun_sekarang = date('Y');
+$akhir_tahun    = $tahun_sekarang . '-12-31';
+
+if ($tgl_booking < $hari_ini) {
+    $_SESSION['error'] = "Tanggal booking tidak boleh sebelum hari ini.";
+    header("Location: booking.php");
+    exit;
+}
+
+if ($tgl_booking > $akhir_tahun || substr($tgl_booking, 0, 4) !== $tahun_sekarang) {
+    $_SESSION['error'] = "Booking hanya tersedia untuk tahun " . $tahun_sekarang . ".";
+    header("Location: booking.php");
+    exit;
+}
+
+// validasi jam mulai (07:00 - 22:00 dan tidak boleh lewat jika hari ini)
+if ($jam_mulai < '07:00' || $jam_mulai > '22:00') {
+    $_SESSION['error'] = "Jam mulai harus di antara 07:00 sampai 22:00.";
+    header("Location: booking.php");
+    exit;
+}
+
+if ($tgl_booking === $hari_ini && $jam_mulai <= date('H:i')) {
+    $_SESSION['error'] = "Jam mulai untuk hari ini harus lebih dari jam sekarang.";
     header("Location: booking.php");
     exit;
 }

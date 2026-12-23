@@ -1,4 +1,5 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
 session_start();
 include 'koneksi.php';
 
@@ -7,6 +8,8 @@ $query = mysqli_query($conn, "select * from lapangan order by nama_lapangan asc"
 $daftar_lapangan = mysqli_fetch_all($query, MYSQLI_ASSOC);
 
 $selected_lapangan = isset($_GET['lapangan_id']) ? (int) $_GET['lapangan_id'] : 0;
+$hari_ini    = date('Y-m-d');
+$akhir_tahun = date('Y') . '-12-31';
 ?>
 <!doctype html>
 <html lang="id">
@@ -18,22 +21,22 @@ $selected_lapangan = isset($_GET['lapangan_id']) ? (int) $_GET['lapangan_id'] : 
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Band Pink: Navbar & Banner -->
-  <div class="band-pink">
-    <nav class="site-nav">
-      <div class="wrap nav-inner">
-        <a href="index.php" class="brand-link">
-          <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
-        </a>
-        <div class="pill-nav">
-          <a href="index.php">Lapangan</a>
-          <a href="jadwal.php">Jadwal</a>
-          <a href="booking.php" class="active">Booking</a>
-          <a href="admin.php">Admin</a>
-        </div>
+  <nav class="site-nav">
+    <div class="wrap nav-inner">
+      <a href="index.php" class="brand-link">
+        <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
+      </a>
+      <div class="nav-links">
+        <a href="index.php">Lapangan</a>
+        <a href="jadwal.php">Jadwal</a>
+        <a href="booking.php" class="active">Booking</a>
+        <a href="admin.php">Admin</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
+  <!-- Band Pink: Banner -->
+  <div class="band-pink">
     <header class="page-banner">
       <div class="wrap">
         <h1 class="banner-title">Booking Lapangan</h1>
@@ -87,25 +90,60 @@ $selected_lapangan = isset($_GET['lapangan_id']) ? (int) $_GET['lapangan_id'] : 
 
           <div class="form-row">
             <div class="form-group">
-              <label for="no_hp">No. HP</label>
-              <input type="text" id="no_hp" name="no_hp" placeholder="0812xxxxxxxx" required />
+              <label for="no_hp">No. HP (10–13 angka)</label>
+              <input
+                type="tel"
+                id="no_hp"
+                name="no_hp"
+                inputmode="numeric"
+                pattern="[0-9]{10,13}"
+                minlength="10"
+                maxlength="13"
+                placeholder="081234567890"
+                title="Masukkan 10 sampai 13 digit angka saja"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                required
+              />
             </div>
 
             <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="nama@email.com" required />
+              <label for="email">Email (@gmail.com)</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                pattern="[a-zA-Z0-9._%+\-]+@gmail\.com"
+                placeholder="nama@gmail.com"
+                title="Gunakan alamat email yang berakhiran @gmail.com"
+                required
+              />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="tgl_booking">Tanggal Booking</label>
-              <input type="date" id="tgl_booking" name="tgl_booking" required />
+              <label for="tgl_booking">Tanggal Booking (Tahun <?php echo date('Y'); ?>)</label>
+              <input
+                type="date"
+                id="tgl_booking"
+                name="tgl_booking"
+                min="<?php echo $hari_ini; ?>"
+                max="<?php echo $akhir_tahun; ?>"
+                value="<?php echo $hari_ini; ?>"
+                required
+              />
             </div>
 
             <div class="form-group">
-              <label for="jam_mulai">Jam Mulai</label>
-              <input type="time" id="jam_mulai" name="jam_mulai" required />
+              <label for="jam_mulai">Jam Mulai (07:00 – 22:00)</label>
+              <input
+                type="time"
+                id="jam_mulai"
+                name="jam_mulai"
+                min="07:00"
+                max="22:00"
+                required
+              />
             </div>
 
             <div class="form-group">

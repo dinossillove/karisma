@@ -1,7 +1,10 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
 session_start();
 include 'koneksi.php';
 
+$hari_ini    = date('Y-m-d');
+$akhir_tahun = date('Y') . '-12-31';
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 
 // proses update saat form disubmit
@@ -56,22 +59,22 @@ $daftar_lapangan = mysqli_fetch_all($q_lap, MYSQLI_ASSOC);
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Band Pink: Navbar & Banner -->
-  <div class="band-pink">
-    <nav class="site-nav">
-      <div class="wrap nav-inner">
-        <a href="index.php" class="brand-link">
-          <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
-        </a>
-        <div class="pill-nav">
-          <a href="index.php">Lapangan</a>
-          <a href="jadwal.php">Jadwal</a>
-          <a href="booking.php">Booking</a>
-          <a href="admin.php" class="active">Admin</a>
-        </div>
+  <nav class="site-nav">
+    <div class="wrap nav-inner">
+      <a href="index.php" class="brand-link">
+        <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
+      </a>
+      <div class="nav-links">
+        <a href="index.php">Lapangan</a>
+        <a href="jadwal.php">Jadwal</a>
+        <a href="booking.php">Booking</a>
+        <a href="admin.php" class="active">Admin</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
+  <!-- Band Pink: Banner -->
+  <div class="band-pink">
     <header class="page-banner">
       <div class="wrap">
         <h1 class="banner-title">Edit Booking #<?php echo $booking['id']; ?></h1>
@@ -103,13 +106,29 @@ $daftar_lapangan = mysqli_fetch_all($q_lap, MYSQLI_ASSOC);
 
           <div class="form-row">
             <div class="form-group">
-              <label for="tgl_booking">Tanggal Booking</label>
-              <input type="date" id="tgl_booking" name="tgl_booking" value="<?php echo htmlspecialchars($booking['tgl_booking']); ?>" required />
+              <label for="tgl_booking">Tanggal Booking (Tahun <?php echo date('Y'); ?>)</label>
+              <input
+                type="date"
+                id="tgl_booking"
+                name="tgl_booking"
+                min="<?php echo $hari_ini; ?>"
+                max="<?php echo $akhir_tahun; ?>"
+                value="<?php echo htmlspecialchars($booking['tgl_booking']); ?>"
+                required
+              />
             </div>
 
             <div class="form-group">
-              <label for="jam_mulai">Jam Mulai</label>
-              <input type="time" id="jam_mulai" name="jam_mulai" value="<?php echo substr($booking['jam_mulai'], 0, 5); ?>" required />
+              <label for="jam_mulai">Jam Mulai (07:00 – 22:00)</label>
+              <input
+                type="time"
+                id="jam_mulai"
+                name="jam_mulai"
+                min="07:00"
+                max="22:00"
+                value="<?php echo substr($booking['jam_mulai'], 0, 5); ?>"
+                required
+              />
             </div>
 
             <div class="form-group">

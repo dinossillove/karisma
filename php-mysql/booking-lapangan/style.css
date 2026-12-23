@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 * {
   margin: 0;
@@ -38,22 +38,26 @@ body {
 }
 
 .wrap {
-  max-width: 1060px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* --- Navbar Floating Pill Ala Referensi Pink --- */
+/* --- Navbar Kotak Panjang Penuh (Sticky di Atas) --- */
 .site-nav {
-  padding: 20px 0;
+  background-color: #ffffff;
+  border-bottom: 1.5px solid #f0cada;
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
 .nav-inner {
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
 }
 
 .brand-link {
@@ -62,98 +66,101 @@ body {
 }
 
 .brand-logo {
-  height: 34px;
+  height: 32px;
   width: auto;
   display: block;
 }
 
-.pill-nav {
-  display: inline-flex;
+.nav-links {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.55);
-  border: 1.5px solid rgba(159, 31, 75, 0.25);
+  gap: 28px;
 }
 
-.pill-nav a {
-  font-size: 13px;
+.nav-links a {
+  font-size: 14px;
   font-weight: 600;
-  color: #6b213b;
-  padding: 7px 16px;
-  border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  color: #5c3042;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.pill-nav a:hover {
-  background-color: rgba(255, 255, 255, 0.8);
+.nav-links a:hover {
+  color: #7f1d3a;
 }
 
-.pill-nav a.active {
-  background-color: #9f1f4b;
-  color: #ffffff;
+.nav-links a.active {
+  color: #7f1d3a;
+  border-bottom-color: #7f1d3a;
 }
 
-/* --- Hero Penyambutan Utama (index.php) --- */
+/* --- Hero Penyambutan Full Selayar (index.php) --- */
 .hero-section {
-  padding: 36px 0 64px;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  padding: 48px 0;
+  background-image: url("images/ciasport-watermark.png");
+  background-repeat: repeat;
+  background-size: 260px auto;
 }
 
 .hero-eyebrow {
   display: inline-block;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: #9f1f4b;
-  margin-bottom: 12px;
+  color: #7f1d3a;
+  margin-bottom: 14px;
 }
 
 .hero-display {
   font-family: "Anton", sans-serif;
-  font-size: clamp(48px, 9vw, 96px);
-  line-height: 0.96;
-  letter-spacing: 1px;
+  font-size: clamp(54px, 10vw, 108px);
+  line-height: 0.98;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: #fff9fc;
-  text-shadow: 0 4px 20px rgba(159, 31, 75, 0.14);
+  text-shadow: 0 6px 24px rgba(127, 29, 58, 0.16);
 }
 
 .hero-sub {
-  max-width: 520px;
-  margin: 18px auto 28px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: #622239;
+  max-width: 540px;
+  margin: 22px auto 34px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #5c2036;
 }
 
 .hero-actions {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
-/* Header Ringkas untuk Halaman Sub-page */
+/* Header Sub-halaman (Jadwal, Booking, Admin, Edit) */
 .page-banner {
-  padding: 20px 0 42px;
+  padding: 40px 0;
 }
 
 .banner-title {
-  font-family: "Anton", sans-serif;
-  font-size: clamp(34px, 5vw, 52px);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #9f1f4b;
-  line-height: 1.05;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #7f1d3a;
+  line-height: 1.25;
 }
 
 .banner-desc {
-  font-size: 14px;
-  color: #6b2940;
-  margin-top: 6px;
+  font-size: 14.5px;
+  color: #63283d;
+  margin-top: 8px;
+  line-height: 1.6;
 }
 
 /* --- Tombol --- */
@@ -162,20 +169,21 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: #9f1f4b;
+  background-color: #7f1d3a;
   color: #ffffff;
-  border: 1.5px solid #9f1f4b;
+  border: 1.5px solid #7f1d3a;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
   font-weight: 600;
-  padding: 11px 24px;
+  padding: 12px 26px;
   border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary:hover {
-  background-color: #82173c;
+  background-color: #64142c;
+  border-color: #64142c;
   transform: translateY(-1px);
 }
 
@@ -184,13 +192,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: rgba(255, 255, 255, 0.7);
-  color: #9f1f4b;
-  border: 1.5px solid #9f1f4b;
+  background-color: rgba(255, 255, 255, 0.78);
+  color: #7f1d3a;
+  border: 1.5px solid #7f1d3a;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
   font-weight: 600;
-  padding: 11px 24px;
+  padding: 12px 26px;
   border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -201,20 +209,22 @@ body {
 }
 
 .btn-link {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: #9f1f4b;
-  border-bottom: 1.5px solid rgba(159, 31, 75, 0.4);
+  color: #7f1d3a;
+  border-bottom: 1.5px solid rgba(127, 29, 58, 0.35);
   padding-bottom: 2px;
+  transition: border-color 0.2s ease;
 }
 
 .btn-link:hover {
-  border-bottom-color: #9f1f4b;
+  border-bottom-color: #7f1d3a;
 }
 
-/* --- Section Spacing --- */
+/* --- Section Spacing & UX --- */
 .section-block {
-  padding: 56px 0;
+  padding: 64px 0;
+  scroll-margin-top: 68px;
 }
 
 .section-head {
@@ -223,38 +233,38 @@ body {
   align-items: flex-end;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 
 .section-kicker {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: #c23b69;
-  margin-bottom: 4px;
+  color: #b54067;
+  margin-bottom: 6px;
 }
 
 .section-title {
-  font-family: "Anton", sans-serif;
-  font-size: 32px;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: #2b1a22;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #7f1d3a;
+  line-height: 1.25;
 }
 
-/* --- Bento Grid Lapangan dengan Foto Asli --- */
+/* --- Bento Grid Lapangan dengan Foto Estetik --- */
 .bento-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 20px;
 }
 
 .bento-card {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  min-height: 240px;
+  min-height: 250px;
   background-color: #2b1a22;
   display: flex;
   align-items: flex-end;
@@ -266,7 +276,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
+  transition: transform 0.4s ease;
 }
 
 .bento-card:hover img {
@@ -277,50 +287,57 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 24px 22px 20px;
-  background: linear-gradient(to top, rgba(43, 18, 28, 0.86) 0%, rgba(43, 18, 28, 0.35) 60%, transparent 100%);
+  padding: 32px 24px 22px;
+  background: linear-gradient(
+    to top,
+    rgba(38, 12, 24, 0.88) 0%,
+    rgba(38, 12, 24, 0.42) 58%,
+    transparent 100%
+  );
   color: #ffffff;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 14px;
+  gap: 16px;
 }
 
 .bento-name {
   font-size: 20px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
 }
 
 .bento-loc {
-  font-size: 12.5px;
-  color: rgba(255, 240, 246, 0.85);
+  font-size: 13px;
+  color: rgba(255, 240, 246, 0.88);
   margin-top: 4px;
 }
 
 .bento-price {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: #ffd6e7;
+  color: #ffd9e8;
   margin-top: 8px;
 }
 
 .bento-cta {
   flex-shrink: 0;
   background-color: #ffffff;
-  color: #9f1f4b;
-  font-size: 12.5px;
+  color: #7f1d3a;
+  font-size: 13px;
   font-weight: 700;
-  padding: 8px 16px;
+  padding: 9px 18px;
   border-radius: 999px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .bento-cta:hover {
   background-color: #f6cde0;
+  transform: translateY(-1px);
 }
 
-/* --- Tabel Editorial Bersih (Tanpa Card Klise) --- */
+/* --- Tabel Editorial Bersih --- */
 .table-scroll {
   overflow-x: auto;
 }
@@ -335,15 +352,15 @@ body {
   text-align: left;
   font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8f3a59;
-  padding: 12px 14px;
-  border-bottom: 1.5px solid #e6b8cb;
+  color: #7f1d3a;
+  padding: 14px 16px;
+  border-bottom: 1.5px solid #e4b6c8;
 }
 
 .clean-table td {
-  padding: 15px 14px;
+  padding: 16px;
   border-bottom: 1px solid #f2dbe4;
   color: #2b1a22;
   vertical-align: middle;
@@ -353,44 +370,22 @@ body {
   background-color: rgba(246, 205, 224, 0.22);
 }
 
-/* --- Status Pembayaran Minimalis (Dot + Teks, Tanpa Pil Mencolok) --- */
+/* --- Status Pembayaran Minimalis (Teks Warna Saja, Tanpa Titik) --- */
 .status-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  font-size: 13.5px;
+  font-weight: 700;
 }
 
 .status-lunas {
   color: #1b6e44;
 }
 
-.status-lunas .status-dot {
-  background-color: #1b6e44;
-}
-
 .status-pending {
   color: #9a6700;
 }
 
-.status-pending .status-dot {
-  background-color: #c2850c;
-}
-
 .status-batal {
   color: #b4233c;
-}
-
-.status-batal .status-dot {
-  background-color: #b4233c;
 }
 
 /* --- Tombol Ikon Edit (Pena) & Hapus (Tong Sampah) --- */
@@ -401,8 +396,8 @@ body {
 }
 
 .icon-btn {
-  width: 34px;
-  height: 34px;
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
   border: 1px solid #e7c5d3;
   background-color: #ffffff;
@@ -410,6 +405,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -420,8 +416,8 @@ body {
 
 .icon-btn-edit:hover {
   background-color: #fdf0f6;
-  border-color: #9f1f4b;
-  color: #9f1f4b;
+  border-color: #7f1d3a;
+  color: #7f1d3a;
 }
 
 .icon-btn-delete:hover {
@@ -432,7 +428,7 @@ body {
 
 /* --- Notifikasi Session --- */
 .notice {
-  padding: 13px 18px;
+  padding: 14px 18px;
   border-radius: 12px;
   font-size: 14px;
   font-weight: 600;
@@ -470,7 +466,7 @@ body {
 }
 
 label {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: #5c263b;
 }
@@ -485,25 +481,26 @@ select {
   border: 1.5px solid #e6c2d1;
   border-radius: 12px;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input:focus,
 select:focus {
-  border-color: #9f1f4b;
+  border-color: #7f1d3a;
+  box-shadow: 0 0 0 3px rgba(127, 29, 58, 0.1);
 }
 
 .form-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 12px;
+  margin-top: 10px;
 }
 
 /* Bar Pencarian Admin */
 .search-bar {
   display: flex;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
   max-width: 520px;
 }
 
@@ -517,7 +514,7 @@ select:focus {
 .site-footer {
   margin-top: auto;
   padding: 28px 0;
-  border-top: 1px solid #f2dbe4;
+  border-top: 1px solid #f0cada;
 }
 
 .footer-inner {
@@ -543,7 +540,7 @@ select:focus {
 @media screen and (min-width: 768px) {
   .bento-grid {
     grid-template-columns: 1.35fr 1fr;
-    grid-template-rows: 235px 235px;
+    grid-template-rows: 250px 250px;
   }
 
   .bento-card.bento-large {
