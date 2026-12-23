@@ -2,7 +2,7 @@
 session_start();
 include 'koneksi.php';
 
-// fitur pencarian opsional
+// fitur pencarian
 $cari = trim($_GET['cari'] ?? '');
 
 if ($cari !== '') {
@@ -37,29 +37,40 @@ if ($cari !== '') {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Booking — Manajemen CRUD</title>
+  <title>Admin Booking — CiaSport</title>
+  <link rel="icon" type="image/png" href="images/ciasport-logo.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav>
-    <div class="nav-wrapper">
-      <a href="index.php" class="logo">CiaSport</a>
-      <div class="nav-links">
-        <a href="index.php">Lapangan</a>
-        <a href="jadwal.php">Jadwal Booking</a>
-        <a href="booking.php">Booking Baru</a>
-        <a href="admin.php" class="active">Admin</a>
+  <!-- Band Pink: Navbar & Banner -->
+  <div class="band-pink">
+    <nav class="site-nav">
+      <div class="wrap nav-inner">
+        <a href="index.php" class="brand-link">
+          <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
+        </a>
+        <div class="pill-nav">
+          <a href="index.php">Lapangan</a>
+          <a href="jadwal.php">Jadwal</a>
+          <a href="booking.php">Booking</a>
+          <a href="admin.php" class="active">Admin</a>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <main>
-    <div class="card">
-      <h1>Admin — Manajemen Booking</h1>
-      <p class="subtitle">Kelola, ubah status, cari, dan hapus data pemesanan lapangan.</p>
+    <header class="page-banner">
+      <div class="wrap">
+        <h1 class="banner-title">Manajemen Booking</h1>
+        <p class="banner-desc">Kelola, cari, perbarui status, dan hapus data pemesanan lapangan.</p>
+      </div>
+    </header>
+  </div>
 
+  <!-- Band Putih: Pencarian & Tabel Admin -->
+  <main class="band-white section-block">
+    <div class="wrap">
       <?php if (isset($_SESSION['pesan'])) : ?>
-        <div class="alert alert-success">
+        <div class="notice notice-success">
           <?php
           echo htmlspecialchars($_SESSION['pesan']);
           unset($_SESSION['pesan']);
@@ -67,21 +78,21 @@ if ($cari !== '') {
         </div>
       <?php endif; ?>
 
-      <form action="admin.php" method="get" class="search-form">
+      <form action="admin.php" method="get" class="search-bar">
         <input
           type="text"
           name="cari"
-          placeholder="Cari nama pemesan atau nama lapangan..."
+          placeholder="Cari nama pemesan atau lapangan..."
           value="<?php echo htmlspecialchars($cari); ?>"
         />
-        <button type="submit" class="btn">Cari</button>
+        <button type="submit" class="btn-primary">Cari</button>
         <?php if ($cari !== '') : ?>
-          <a href="admin.php" class="btn btn-secondary">Reset</a>
+          <a href="admin.php" class="btn-outline">Reset</a>
         <?php endif; ?>
       </form>
 
-      <div class="table-wrapper">
-        <table>
+      <div class="table-scroll">
+        <table class="clean-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -113,25 +124,48 @@ if ($cari !== '') {
               ?>
                 <tr>
                   <td>#<?php echo $row['id']; ?></td>
-                  <td><?php echo htmlspecialchars($row['nama_lengkap']); ?></td>
+                  <td><strong><?php echo htmlspecialchars($row['nama_lengkap']); ?></strong></td>
                   <td><?php echo htmlspecialchars($row['nama_lapangan']); ?></td>
                   <td><?php echo htmlspecialchars($row['tgl_booking']); ?></td>
                   <td><?php echo substr($row['jam_mulai'], 0, 5); ?></td>
                   <td><?php echo $row['durasi']; ?> jam</td>
                   <td>Rp <?php echo number_format($row['total_harga'], 0, ',', '.'); ?></td>
                   <td>
-                    <span class="status <?php echo $class_status; ?>">
+                    <span class="status-label <?php echo $class_status; ?>">
+                      <span class="status-dot"></span>
                       <?php echo htmlspecialchars($status); ?>
                     </span>
                   </td>
                   <td>
-                    <div class="action-links">
-                      <a href="edit_booking.php?id=<?php echo $row['id']; ?>" class="btn btn-small btn-edit">Edit</a>
+                    <div class="icon-actions">
+                      <!-- ikon pena untuk edit -->
+                      <a
+                        href="edit_booking.php?id=<?php echo $row['id']; ?>"
+                        class="icon-btn icon-btn-edit"
+                        title="Edit booking"
+                        aria-label="Edit booking"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 20h9"></path>
+                          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                      </a>
+                      <!-- ikon tong sampah untuk hapus -->
                       <a
                         href="hapus_booking.php?id=<?php echo $row['id']; ?>"
-                        class="btn btn-small btn-hapus"
+                        class="icon-btn icon-btn-delete"
+                        title="Hapus booking"
+                        aria-label="Hapus booking"
                         onclick="return confirm('Yakin ingin menghapus data booking ini?')"
-                      >Hapus</a>
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                          <path d="M10 11v6"></path>
+                          <path d="M14 11v6"></path>
+                          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                        </svg>
+                      </a>
                     </div>
                   </td>
                 </tr>
@@ -142,5 +176,12 @@ if ($cari !== '') {
       </div>
     </div>
   </main>
+
+  <footer class="band-soft-pink site-footer">
+    <div class="wrap footer-inner">
+      <img src="images/ciasport-logo.png" alt="CiaSport" class="footer-logo" />
+      <p class="footer-copy">© 2026 CiaSport — Sistem Booking Lapangan (PHP &amp; MySQL)</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -16,29 +16,40 @@ $daftar_booking = mysqli_fetch_all($query, MYSQLI_ASSOC);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jadwal Booking — Booking Lapangan</title>
+  <title>Jadwal Booking — CiaSport</title>
+  <link rel="icon" type="image/png" href="images/ciasport-logo.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav>
-    <div class="nav-wrapper">
-      <a href="index.php" class="logo">CiaSport</a>
-      <div class="nav-links">
-        <a href="index.php">Lapangan</a>
-        <a href="jadwal.php" class="active">Jadwal Booking</a>
-        <a href="booking.php">Booking Baru</a>
-        <a href="admin.php">Admin</a>
+  <!-- Band Pink: Navbar & Banner -->
+  <div class="band-pink">
+    <nav class="site-nav">
+      <div class="wrap nav-inner">
+        <a href="index.php" class="brand-link">
+          <img src="images/ciasport-logo.png" alt="CiaSport" class="brand-logo" />
+        </a>
+        <div class="pill-nav">
+          <a href="index.php">Lapangan</a>
+          <a href="jadwal.php" class="active">Jadwal</a>
+          <a href="booking.php">Booking</a>
+          <a href="admin.php">Admin</a>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
 
-  <main>
-    <div class="card">
-      <h1>Jadwal Booking Lapangan</h1>
-      <p class="subtitle">Daftar seluruh pemesanan lapangan yang tercatat di database.</p>
+    <header class="page-banner">
+      <div class="wrap">
+        <h1 class="banner-title">Jadwal Booking</h1>
+        <p class="banner-desc">Daftar seluruh pemesanan lapangan yang tercatat di CiaSport.</p>
+      </div>
+    </header>
+  </div>
 
-      <div class="table-wrapper">
-        <table>
+  <!-- Band Putih: Tabel Jadwal -->
+  <main class="band-white section-block">
+    <div class="wrap">
+      <div class="table-scroll">
+        <table class="clean-table">
           <thead>
             <tr>
               <th>No</th>
@@ -55,7 +66,7 @@ $daftar_booking = mysqli_fetch_all($query, MYSQLI_ASSOC);
             <?php
             $no = 1;
             foreach ($daftar_booking as $row) :
-              // atur warna badge status dengan if-else
+              // atur warna teks status dengan if-else
               $status = $row['status_pembayaran'];
               if ($status == 'Lunas') {
                   $class_status = 'status-lunas';
@@ -69,14 +80,15 @@ $daftar_booking = mysqli_fetch_all($query, MYSQLI_ASSOC);
             ?>
               <tr>
                 <td><?php echo $no++; ?></td>
-                <td><?php echo htmlspecialchars($row['nama_lengkap']); ?></td>
+                <td><strong><?php echo htmlspecialchars($row['nama_lengkap']); ?></strong></td>
                 <td><?php echo htmlspecialchars($row['nama_lapangan']); ?></td>
                 <td><?php echo htmlspecialchars($row['tgl_booking']); ?></td>
                 <td><?php echo substr($row['jam_mulai'], 0, 5); ?></td>
                 <td><?php echo $row['durasi'] . " jam"; ?></td>
                 <td><?php echo $total_format; ?></td>
                 <td>
-                  <span class="status <?php echo $class_status; ?>">
+                  <span class="status-label <?php echo $class_status; ?>">
+                    <span class="status-dot"></span>
                     <?php echo htmlspecialchars($status); ?>
                   </span>
                 </td>
@@ -87,5 +99,12 @@ $daftar_booking = mysqli_fetch_all($query, MYSQLI_ASSOC);
       </div>
     </div>
   </main>
+
+  <footer class="band-soft-pink site-footer">
+    <div class="wrap footer-inner">
+      <img src="images/ciasport-logo.png" alt="CiaSport" class="footer-logo" />
+      <p class="footer-copy">© 2026 CiaSport — Sistem Booking Lapangan (PHP &amp; MySQL)</p>
+    </div>
+  </footer>
 </body>
 </html>
