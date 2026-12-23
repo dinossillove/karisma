@@ -9,4 +9,5 @@ Kumpulan tugas dan latihan kelas **Web Development Class** di Karisma Academy, d
   - [`web-statis-3-berita/`](./html-css/web-statis-3-berita) — Membangun Desain Web Statis 3 (Halaman Web Berita)
   - [`todo-list/`](./html-css/todo-list) — Setup & Inisialisasi (Struktur Awal Proyek To-Do List)
 - [`javascript/`](./javascript) — Materi & project JavaScript / TypeScript
+  - [`shoplist-pro/`](./javascript/shoplist-pro) — ShopList Pro: Daftar Belanja Pintar, Data Lokal!
 - [`php-mysql/`](./php-mysql) — Materi & project PHP dan MySQL

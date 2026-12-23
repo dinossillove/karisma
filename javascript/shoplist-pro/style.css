@@ -1,0 +1,389 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f5f5;
+  color: #222222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* --- Navbar Ala Shopee --- */
+.navbar {
+  background-color: #ee4d2d;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(238, 77, 45, 0.2);
+}
+
+.nav-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-badge {
+  background-color: #ffffff;
+  color: #ee4d2d;
+  font-size: 13px;
+  font-weight: 700;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.theme-button {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.theme-button:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* --- Container Utama --- */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #ececec;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Form Input --- */
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: #757575;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+.shopping-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-input {
+  width: 100%;
+  padding: 11px 14px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background-color: #fafafa;
+  color: #222222;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.item-input:focus {
+  border-color: #ee4d2d;
+  background-color: #ffffff;
+}
+
+.add-button {
+  border: none;
+  background-color: #ee4d2d;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-button:hover {
+  background-color: #d73211;
+}
+
+.error-message {
+  font-size: 12px;
+  color: #d73211;
+  margin-top: 8px;
+  min-height: 18px;
+}
+
+/* --- Daftar Belanja --- */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 14px;
+}
+
+.list-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.item-counter {
+  font-size: 12px;
+  color: #757575;
+  margin-top: 2px;
+}
+
+.clear-button {
+  background-color: #fff5f2;
+  color: #ee4d2d;
+  border: 1px solid #f8c6ba;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.clear-button:hover:not(:disabled) {
+  background-color: #ee4d2d;
+  color: #ffffff;
+  border-color: #ee4d2d;
+}
+
+.clear-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shopping-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.shopping-item:hover {
+  border-color: #f8c6ba;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.item-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: #ee4d2d;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.item-name {
+  font-size: 14px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.shopping-item.bought {
+  background-color: #fff9f7;
+  border-color: #fde3dc;
+}
+
+.shopping-item.bought .item-name {
+  text-decoration: line-through;
+  color: #999999;
+}
+
+.delete-button {
+  background-color: transparent;
+  color: #999999;
+  border: 1px solid #e0e0e0;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #ee4d2d;
+  color: #ffffff;
+  border-color: #ee4d2d;
+}
+
+.empty-state {
+  text-align: center;
+  font-size: 13px;
+  color: #888888;
+  padding: 24px 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* --- Footer --- */
+.footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  color: #888888;
+}
+
+/* --- Mode Gelap (Dark Mode) --- */
+.body.dark {
+  background-color: #18181b;
+  color: #f4f4f5;
+}
+
+.body.dark .card {
+  background-color: #27272a;
+  border-color: #3f3f46;
+}
+
+.body.dark .page-title,
+.body.dark .list-title {
+  color: #f4f4f5;
+}
+
+.body.dark .page-subtitle,
+.body.dark .item-counter,
+.body.dark .empty-state,
+.body.dark .footer {
+  color: #a1a1aa;
+}
+
+.body.dark .item-input {
+  background-color: #18181b;
+  border-color: #3f3f46;
+  color: #f4f4f5;
+}
+
+.body.dark .item-input:focus {
+  border-color: #ee4d2d;
+}
+
+.body.dark .list-header {
+  border-bottom-color: #3f3f46;
+}
+
+.body.dark .shopping-item {
+  background-color: #1f1f23;
+  border-color: #3f3f46;
+}
+
+.body.dark .shopping-item.bought {
+  background-color: #2b1f1d;
+  border-color: #5c332a;
+}
+
+.body.dark .clear-button {
+  background-color: #3a221d;
+  border-color: #7a3829;
+  color: #ff8a70;
+}
+
+.body.dark .delete-button {
+  border-color: #52525b;
+  color: #a1a1aa;
+}
+
+/* --- Media Queries --- */
+@media screen and (min-width: 768px) {
+  .container {
+    padding: 28px 16px 40px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .shopping-form {
+    flex-direction: row;
+  }
+
+  .item-input {
+    flex: 1;
+  }
+
+  .add-button {
+    width: auto;
+    white-space: nowrap;
+  }
+}

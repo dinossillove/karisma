@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopList Pro — Daftar Belanja Pintar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="body">
+    <!-- Bagian Header / Navbar Ala Shopee -->
+    <nav class="navbar">
+      <div class="nav-wrapper">
+        <div class="brand-wrapper">
+          <span class="brand-badge">SP</span>
+          <span class="brand-name">ShopList Pro</span>
+        </div>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-button"
+          aria-label="Ganti tema tampilan"
+        >
+          Mode Gelap
+        </button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Kartu Input Tambah Barang -->
+      <section class="card form-card" aria-label="Tambah Barang Belanja">
+        <h1 class="page-title">Daftar Belanja Saya</h1>
+        <p class="page-subtitle">
+          Catat kebutuhan belanjaanmu — data otomatis tersimpan di browser.
+        </p>
+
+        <form id="shopping-form" class="shopping-form" novalidate>
+          <label for="item-input" class="sr-only">Nama barang belanja</label>
+          <input
+            type="text"
+            id="item-input"
+            class="item-input"
+            placeholder="Cari atau tulis barang (misal: Beras 5kg, Susu)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="add-button">+ Tambah</button>
+        </form>
+        <p id="error-message" class="error-message" role="alert"></p>
+      </section>
+
+      <!-- Kartu Daftar Belanja -->
+      <section class="card list-card" aria-label="Daftar Item Belanja">
+        <div class="list-header">
+          <div>
+            <h2 class="list-title">Keranjang Catatan</h2>
+            <p id="item-counter" class="item-counter">0 barang</p>
+          </div>
+          <button
+            type="button"
+            id="clear-all-button"
+            class="clear-button"
+            disabled
+          >
+            Hapus Semua
+          </button>
+        </div>
+
+        <ul id="shopping-list" class="shopping-list"></ul>
+
+        <p id="empty-state" class="empty-state">
+          Daftar belanja masih kosong. Tambahkan barang pertama kamu di atas!
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>ShopList Pro — Tugas JavaScript &amp; Local Storage (Karisma Academy)</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
