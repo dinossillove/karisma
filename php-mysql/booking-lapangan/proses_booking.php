@@ -1,0 +1,79 @@
+<?php
+session_start();
+include 'koneksi.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: booking.php");
+    exit;
+}
+
+// ambil data dari form
+$lapangan_id  = isset($_POST['lapangan_id']) ? (int) $_POST['lapangan_id'] : 0;
+$nama_lengkap = trim($_POST['nama_lengkap'] ?? '');
+$no_hp        = trim($_POST['no_hp'] ?? '');
+$email        = trim($_POST['email'] ?? '');
+$tgl_booking  = trim($_POST['tgl_booking'] ?? '');
+$jam_mulai    = trim($_POST['jam_mulai'] ?? '');
+$durasi       = isset($_POST['durasi']) ? (int) $_POST['durasi'] : 0;
+
+// validasi input
+if ($lapangan_id <= 0 || $nama_lengkap === '' || $no_hp === '' || $email === '' || $tgl_booking === '' || $jam_mulai === '' || $durasi <= 0) {
+    $_SESSION['error'] = "Semua kolom wajib diisi dengan benar.";
+    header("Location: booking.php");
+    exit;
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $_SESSION['error'] = "Format email tidak valid.";
+    header("Location: booking.php");
+    exit;
+}
+
+// ambil harga lapangan
+$stmt_lap = mysqli_prepare($conn, "select harga_per_jam from lapangan where id = ?");
+mysqli_stmt_bind_param($stmt_lap, "i", $lapangan_id);
+mysqli_stmt_execute($stmt_lap);
+$res_lap = mysqli_stmt_get_result($stmt_lap);
+$lapangan = mysqli_fetch_assoc($res_lap);
+
+if (!$lapangan) {
+    $_SESSION['error'] = "Lapangan tidak ditemukan.";
+    header("Location: booking.php");
+    exit;
+}
+
+$total_harga = $lapangan['harga_per_jam'] * $durasi;
+
+// cek apakah user sudah ada berdasarkan email
+$stmt_user = mysqli_prepare($conn, "select id from users where email = ?");
+mysqli_stmt_bind_param($stmt_user, "s", $email);
+mysqli_stmt_execute($stmt_user);
+$res_user = mysqli_stmt_get_result($stmt_user);
+$existing_user = mysqli_fetch_assoc($res_user);
+
+if ($existing_user) {
+    $user_id = $existing_user['id'];
+} else {
+    $stmt_new_user = mysqli_prepare($conn, "insert into users (nama_lengkap, no_hp, email) values (?, ?, ?)");
+    mysqli_stmt_bind_param($stmt_new_user, "sss", $nama_lengkap, $no_hp, $email);
+    mysqli_stmt_execute($stmt_new_user);
+    $user_id = mysqli_insert_id($conn);
+}
+
+// simpan booking ke database
+$status = "Pending";
+$stmt_booking = mysqli_prepare(
+    $conn,
+    "insert into bookings (lapangan_id, user_id, tgl_booking, jam_mulai, durasi, total_harga, status_pembayaran) values (?, ?, ?, ?, ?, ?, ?)"
+);
+mysqli_stmt_bind_param($stmt_booking, "iissids", $lapangan_id, $user_id, $tgl_booking, $jam_mulai, $durasi, $total_harga, $status);
+
+if (mysqli_stmt_execute($stmt_booking)) {
+    $_SESSION['pesan'] = "Booking Berhasil!";
+} else {
+    $_SESSION['error'] = "Gagal menyimpan booking.";
+}
+
+header("Location: booking.php");
+exit;
+?>

@@ -13,3 +13,4 @@ Kumpulan tugas dan latihan kelas **Web Development Class** di Karisma Academy, d
 - [`php-mysql/`](./php-mysql) — Materi & project PHP dan MySQL
   - [`quest-1-mysql-schema/`](./php-mysql/quest-1-mysql-schema) — Quest 1 MySQL: Perancangan & Pembuatan Database
   - [`quest-2-mysql-data/`](./php-mysql/quest-2-mysql-data) — Quest 2 MySQL: Manipulasi & Pengambilan Data Lanjutan
+  - [`booking-lapangan/`](./php-mysql/booking-lapangan) — Aplikasi Booking Lapangan PHP & MySQL (Read, Form Booking, & Admin CRUD)

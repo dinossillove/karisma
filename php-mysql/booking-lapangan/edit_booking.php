@@ -1,0 +1,124 @@
+<?php
+session_start();
+include 'koneksi.php';
+
+$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+
+// proses update saat form disubmit
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id                = (int) ($_POST['id'] ?? 0);
+    $lapangan_id       = (int) ($_POST['lapangan_id'] ?? 0);
+    $tgl_booking       = trim($_POST['tgl_booking'] ?? '');
+    $jam_mulai         = trim($_POST['jam_mulai'] ?? '');
+    $durasi            = (int) ($_POST['durasi'] ?? 1);
+    $status_pembayaran = trim($_POST['status_pembayaran'] ?? 'Pending');
+
+    // hitung ulang total harga dari harga lapangan
+    $stmt_lap = mysqli_prepare($conn, "select harga_per_jam from lapangan where id = ?");
+    mysqli_stmt_bind_param($stmt_lap, "i", $lapangan_id);
+    mysqli_stmt_execute($stmt_lap);
+    $lap = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_lap));
+    $total_harga = $lap ? ($lap['harga_per_jam'] * $durasi) : 0;
+
+    $stmt_update = mysqli_prepare(
+        $conn,
+        "update bookings set lapangan_id = ?, tgl_booking = ?, jam_mulai = ?, durasi = ?, total_harga = ?, status_pembayaran = ? where id = ?"
+    );
+    mysqli_stmt_bind_param($stmt_update, "issidsi", $lapangan_id, $tgl_booking, $jam_mulai, $durasi, $total_harga, $status_pembayaran, $id);
+    mysqli_stmt_execute($stmt_update);
+
+    $_SESSION['pesan'] = "Data booking berhasil diperbarui.";
+    header("Location: admin.php");
+    exit;
+}
+
+// ambil data booking yang akan diedit
+$stmt = mysqli_prepare($conn, "select * from bookings where id = ?");
+mysqli_stmt_bind_param($stmt, "i", $id);
+mysqli_stmt_execute($stmt);
+$booking = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+if (!$booking) {
+    header("Location: admin.php");
+    exit;
+}
+
+$q_lap = mysqli_query($conn, "select * from lapangan order by nama_lapangan asc");
+$daftar_lapangan = mysqli_fetch_all($q_lap, MYSQLI_ASSOC);
+?>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Booking — Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="nav-wrapper">
+      <a href="index.php" class="logo">CiaSport</a>
+      <div class="nav-links">
+        <a href="index.php">Lapangan</a>
+        <a href="jadwal.php">Jadwal Booking</a>
+        <a href="booking.php">Booking Baru</a>
+        <a href="admin.php" class="active">Admin</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h1>Edit Data Booking #<?php echo $booking['id']; ?></h1>
+      <p class="subtitle">Ubah jadwal, durasi, atau status pembayaran booking.</p>
+
+      <form action="edit_booking.php" method="post">
+        <input type="hidden" name="id" value="<?php echo $booking['id']; ?>" />
+
+        <div class="form-group">
+          <label for="lapangan_id">Lapangan</label>
+          <select id="lapangan_id" name="lapangan_id" required>
+            <?php foreach ($daftar_lapangan as $lap) : ?>
+              <option
+                value="<?php echo $lap['id']; ?>"
+                <?php echo ($lap['id'] == $booking['lapangan_id']) ? 'selected' : ''; ?>
+              >
+                <?php echo htmlspecialchars($lap['nama_lapangan']); ?>
+              </option>
+            <?php endforeach; ?>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tgl_booking">Tanggal Booking</label>
+            <input type="date" id="tgl_booking" name="tgl_booking" value="<?php echo htmlspecialchars($booking['tgl_booking']); ?>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="jam_mulai">Jam Mulai</label>
+            <input type="time" id="jam_mulai" name="jam_mulai" value="<?php echo substr($booking['jam_mulai'], 0, 5); ?>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="durasi">Durasi (Jam)</label>
+            <input type="number" id="durasi" name="durasi" min="1" max="8" value="<?php echo (int) $booking['durasi']; ?>" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="status_pembayaran">Status Pembayaran</label>
+          <select id="status_pembayaran" name="status_pembayaran">
+            <option value="Pending" <?php echo ($booking['status_pembayaran'] == 'Pending') ? 'selected' : ''; ?>>Pending</option>
+            <option value="Lunas" <?php echo ($booking['status_pembayaran'] == 'Lunas') ? 'selected' : ''; ?>>Lunas</option>
+            <option value="Batal" <?php echo ($booking['status_pembayaran'] == 'Batal') ? 'selected' : ''; ?>>Batal</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">Simpan Perubahan</button>
+        <a href="admin.php" class="btn btn-secondary">Batal</a>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
