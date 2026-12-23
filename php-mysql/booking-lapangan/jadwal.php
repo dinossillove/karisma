@@ -1,12 +1,12 @@
 <?php
 include 'koneksi.php';
 
-// ambil semua data booking beserta nama user dan lapangan
+// ambil semua data booking diurutkan dari yang terakhir disubmit
 $sql = "select bookings.*, users.nama_lengkap, lapangan.nama_lapangan
         from bookings
         inner join users on bookings.user_id = users.id
         inner join lapangan on bookings.lapangan_id = lapangan.id
-        order by bookings.tgl_booking desc, bookings.jam_mulai asc";
+        order by bookings.id desc";
 
 $query = mysqli_query($conn, $sql);
 $daftar_booking = mysqli_fetch_all($query, MYSQLI_ASSOC);
