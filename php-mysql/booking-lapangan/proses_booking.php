@@ -68,6 +68,27 @@ if ($tgl_booking === $hari_ini && $jam_mulai <= date('H:i')) {
     exit;
 }
 
+// cek apakah jadwal bentrok dengan booking lain di lapangan dan tanggal yang sama
+$jam_mulai_sql = strlen($jam_mulai) === 5 ? $jam_mulai . ':00' : $jam_mulai;
+$stmt_bentrok = mysqli_prepare(
+    $conn,
+    "select id from bookings
+     where lapangan_id = ?
+       and tgl_booking = ?
+       and status_pembayaran != 'Batal'
+       and jam_mulai < addtime(?, sec_to_time(? * 3600))
+       and addtime(jam_mulai, sec_to_time(durasi * 3600)) > ?"
+);
+mysqli_stmt_bind_param($stmt_bentrok, "issis", $lapangan_id, $tgl_booking, $jam_mulai_sql, $durasi, $jam_mulai_sql);
+mysqli_stmt_execute($stmt_bentrok);
+$hasil_bentrok = mysqli_stmt_get_result($stmt_bentrok);
+
+if (mysqli_num_rows($hasil_bentrok) > 0) {
+    $_SESSION['error'] = "Jadwal bentrok! Lapangan sudah dibooking pada jam tersebut.";
+    header("Location: booking.php");
+    exit;
+}
+
 // ambil harga lapangan
 $stmt_lap = mysqli_prepare($conn, "select harga_per_jam from lapangan where id = ?");
 mysqli_stmt_bind_param($stmt_lap, "i", $lapangan_id);

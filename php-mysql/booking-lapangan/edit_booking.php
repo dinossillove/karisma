@@ -16,6 +16,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $durasi            = (int) ($_POST['durasi'] ?? 1);
     $status_pembayaran = trim($_POST['status_pembayaran'] ?? 'Pending');
 
+    // cek jadwal bentrok dengan booking lain (kecuali id booking ini sendiri)
+    if ($status_pembayaran !== 'Batal') {
+        $jam_mulai_sql = strlen($jam_mulai) === 5 ? $jam_mulai . ':00' : $jam_mulai;
+        $stmt_bentrok = mysqli_prepare(
+            $conn,
+            "select id from bookings
+             where lapangan_id = ?
+               and tgl_booking = ?
+               and id != ?
+               and status_pembayaran != 'Batal'
+               and jam_mulai < addtime(?, sec_to_time(? * 3600))
+               and addtime(jam_mulai, sec_to_time(durasi * 3600)) > ?"
+        );
+        mysqli_stmt_bind_param($stmt_bentrok, "isisis", $lapangan_id, $tgl_booking, $id, $jam_mulai_sql, $durasi, $jam_mulai_sql);
+        mysqli_stmt_execute($stmt_bentrok);
+        if (mysqli_num_rows(mysqli_stmt_get_result($stmt_bentrok)) > 0) {
+            $_SESSION['error'] = "Jadwal bentrok dengan booking lain di lapangan & jam tersebut.";
+            header("Location: edit_booking.php?id=" . $id);
+            exit;
+        }
+    }
+
     // hitung ulang total harga
     $stmt_lap = mysqli_prepare($conn, "select harga_per_jam from lapangan where id = ?");
     mysqli_stmt_bind_param($stmt_lap, "i", $lapangan_id);
@@ -87,6 +109,15 @@ $daftar_lapangan = mysqli_fetch_all($q_lap, MYSQLI_ASSOC);
   <main class="band-white section-block">
     <div class="wrap">
       <div class="form-container">
+        <?php if (isset($_SESSION['error'])) : ?>
+          <div class="notice notice-error">
+            <?php
+            echo htmlspecialchars($_SESSION['error']);
+            unset($_SESSION['error']);
+            ?>
+          </div>
+        <?php endif; ?>
+
         <form action="edit_booking.php" method="post">
           <input type="hidden" name="id" value="<?php echo $booking['id']; ?>" />
 
